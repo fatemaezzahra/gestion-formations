@@ -1,58 +1,161 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gestion des formations
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Présentation du projet
 
-## About Laravel
+Gestion des formations est une application web développée avec le framework Laravel. Elle permet de gérer les formations d'un établissement ou d'un centre de formation à travers une interface simple et intuitive.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+L'application permet d'effectuer les opérations essentielles de gestion des formations : ajout, consultation, modification, suppression et recherche.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 2. Fonctionnalités
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Afficher la liste des formations.
+- Ajouter une nouvelle formation.
+- Consulter les détails d'une formation.
+- Modifier les informations d'une formation.
+- Supprimer une formation avec confirmation.
+- Rechercher une formation par son nom.
+- Afficher les résultats avec une pagination.
+- Valider les données saisies avant leur enregistrement.
+- Afficher des messages de confirmation après les opérations.
 
-## Learning Laravel
+## 3. Technologies utilisées
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **PHP 8.5** : langage de programmation.
+- **Laravel** : framework PHP.
+- **MySQL / MariaDB** : système de gestion de base de données.
+- **Blade** : moteur de templates de Laravel.
+- **Bootstrap 5** : framework CSS pour l'interface utilisateur.
+- **HTML et CSS** : structure et mise en forme des pages.
+- **Git et GitHub** : gestion et hébergement du code source.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 4. Structure du projet
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+gestion-formations/
+│
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       └── FormationController.php
+│   └── Models/
+│       └── Formation.php
+│
+├── database/
+│   └── migrations/
+│       └── create_formations_table.php
+│
+├── resources/
+│   └── views/
+│       ├── formations/
+│       │   ├── _form.blade.php
+│       │   ├── create.blade.php
+│       │   ├── edit.blade.php
+│       │   ├── index.blade.php
+│       │   └── show.blade.php
+│       └── layouts/
+│           └── app.blade.php
+│
+├── routes/
+│   └── web.php
+│
+├── .env.example
+├── artisan
+├── composer.json
+└── README.md
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## 5. Installation et configuration
 
-## Contributing
+### Prérequis
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Avant d'installer le projet, il faut disposer de :
 
-## Code of Conduct
+- PHP
+- Composer
+- MySQL ou MariaDB
+- XAMPP (pour gérer le serveur de base de données)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Étape 1 : Récupérer le projet
 
-## Security Vulnerabilities
+Cloner le dépôt :
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone https://github.com/fatemaezzahra/gestion-formations.git
+```
 
-## License
+Accéder au dossier du projet :
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cd gestion-formations
+```
+
+### Étape 2 : Installer les dépendances
+
+```bash
+composer install
+```
+
+### Étape 3 : Configurer l'environnement
+
+Créer le fichier `.env` à partir du fichier `.env.example` :
+
+```bash
+cp .env.example .env
+```
+
+Générer la clé de l'application :
+
+```bash
+php artisan key:generate
+```
+
+### Étape 4 : Configurer la base de données
+
+Démarrer MySQL depuis XAMPP, puis créer une base de données nommée :
+
+```text
+gestion_formations
+```
+
+Configurer ensuite les informations de connexion dans le fichier `.env` :
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=gestion_formations
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+_Remarque : ces paramètres correspondent à une configuration locale XAMPP avec l'utilisateur root et sans mot de passe. Ils doivent être adaptés si votre configuration est différente._
+
+### Étape 5 : Exécuter les migrations
+
+```bash
+php artisan migrate
+```
+
+Cette commande permet de créer les tables nécessaires dans la base de données.
+
+### Étape 6 : Lancer l'application
+
+Démarrer le serveur Laravel :
+
+```bash
+php artisan serve
+```
+
+Ouvrir ensuite le navigateur à l'adresse suivante :
+
+http://127.0.0.1:8000
+
+## 6. Conclusion
+
+Ce projet permet de mettre en pratique les principales fonctionnalités de Laravel, notamment les routes, les contrôleurs, les modèles, les migrations, les vues Blade et les opérations CRUD.
+
+Il constitue une application de gestion simple permettant de faciliter le suivi des formations.
+
+---
+
+**Projet réalisé dans le cadre d'un travail pratique de développement web avec Laravel.**
